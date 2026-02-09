@@ -1,0 +1,45 @@
+# Default MCMC inference configuration
+#
+# Override any parameter via command-line flags or by creating a custom
+# config file and passing it with --config.
+
+# Random seed for reproducibility
+seed: 42
+
+# MCMC kernel settings
+kernel:
+  type: "NUTS"                  # "NUTS" or "HMC"
+  target_accept_prob: 0.8       # Target acceptance probability (0.6-0.95)
+  max_tree_depth: 10            # Max NUTS tree depth
+  adapt_step_size: true         # Adapt step size during warmup
+  adapt_mass_matrix: true       # Adapt mass matrix during warmup
+  full_mass: false              # Use dense mass matrix (slower but captures correlations)
+  jit_compile: false            # JIT compile the potential energy computation
+
+# Sampler settings
+sampler:
+  num_samples: 1000             # Number of posterior samples (after warmup)
+  warmup_steps: 500             # Number of warmup (adaptation) steps
+  num_chains: 1                 # Number of parallel chains
+
+# Model settings (for the built-in example models)
+model:
+  name: "linear_regression"     # "linear_regression" or "eight_schools"
+  weight_prior_scale: 10.0
+  bias_prior_scale: 10.0
+  sigma_prior_scale: 5.0
+
+# Data settings
+data:
+  num_observations: 200         # Number of synthetic observations
+  seed: 42                      # Data generation seed
+
+# Diagnostics
+diagnostics:
+  credibility_interval: 0.9     # Probability mass for credibility interval
+  rhat_threshold: 1.05          # R-hat convergence threshold
+  min_ess: 100                  # Minimum effective sample size
+
+# Posterior predictive
+prediction:
+  num_samples: null             # null = use all posterior samples
